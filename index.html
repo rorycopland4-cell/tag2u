@@ -17,7 +17,10 @@
     <textarea id="ids" rows="2" required placeholder="T2U-AB12CD"></textarea>
     <label>Your name</label><input id="name" required maxlength="60">
     <label>Phone number (optional — kept private)</label><input id="phone" type="tel" maxlength="30">
-    <label>Email <span class="hint">— we email you here when someone finds your item (parent/guardian email recommended)</span></label><input id="email" type="email" maxlength="80" required>
+    <label>Email <span class="hint">— we email you here when someone finds your item</span></label>
+    <div class="hint"><b>Please use a personal or parent/guardian email, not a school email.</b> School email systems often block our messages, so you might never hear that your item was found.</div>
+    <input id="email" type="email" maxlength="80" required placeholder="Personal or parent/guardian email">
+    <div id="emailwarn" class="msg err hide">This looks like a school email. Please use a personal or parent/guardian email instead, or you may not receive our messages.</div>
     <label>School (optional)</label><input id="school" maxlength="80">
     <label>What's this tag on? (optional)</label><input id="item" maxlength="80" placeholder="e.g. Blue school bag">
     <button>Activate</button>
@@ -81,6 +84,7 @@ async function lookup(){const id=norm($('fid').value),o=$('result');o.textConten
 $('msgbox').onsubmit=async e=>{e.preventDefault();const o=$('sendmsg');o.textContent='Sending…';
   try{const r=await api('message',{tagId:norm($('fid').value),where:$('where').value,note:$('note').value,from:$('from').value});
     o.innerHTML=r.ok?'<div class="msg ok">Sent — thank you!</div>':'<div class="msg err">Couldn\'t send.</div>'}catch(_){o.innerHTML='<div class="msg err">Couldn\'t send.</div>'}};
+$('email').addEventListener('input',()=>$('emailwarn').classList.toggle('hide',!/@[^@\s]*(\.sch\.uk|school)/i.test($('email').value)));
 const q=new URLSearchParams(location.search).get('t');
 if(q)scanned=norm(q);go('home');
 </script></body></html>
